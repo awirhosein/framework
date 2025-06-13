@@ -1,0 +1,15 @@
+{
+    "name": "awirhosein/framework",
+    "authors": [
+        {
+            "name": "awirhosein",
+            "email": "awirhosein@yahoo.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "app\\": "./"
+        }
+    },
+    "require": {}
+}
