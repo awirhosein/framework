@@ -1,4 +1,6 @@
-<form action="#" method="POST" class="max-w-sm w-full mx-auto space-y-5 bg-white p-6 rounded-xl border border-gray-200 shadow">
+@extends('auth')
+
+<form action="" method="POST" class="max-w-sm w-full mx-auto space-y-5 bg-white p-6 rounded-xl border border-gray-200 shadow">
     <h2 class="text-xl font-semibold text-gray-800 text-center">Create an Account</h2>
 
     <div>

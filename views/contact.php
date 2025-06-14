@@ -1,3 +1,5 @@
+@extends('main')
+
 <section class="max-w-2xl mx-auto p-6 bg-white border border-gray-200 rounded-xl shadow-md">
     <h2 class="text-2xl font-semibold mb-6 text-gray-800">Contact Us</h2>
     <form action="" method="POST" class="space-y-4">

@@ -38,19 +38,18 @@ class Router
         return call_user_func($callback, request());
     }
 
-    public function renderView(string $view, array $params = [])
+    public function renderView(string $view, array $params = []): string
     {
-        $layoutContent = $this->layoutContent();
-        $viewContent = $this->viewContent($view, $params);
+        $view = $this->viewContent($view, $params);
 
-        return str_replace('{{ content }}', $viewContent, $layoutContent);
-    }
+        $layoutName = $this->layoutName($view);
+        if (is_null($layoutName)) {
+            return $view;
+        }
 
-    protected function layoutContent()
-    {
-        ob_start();
-        include_once root_dir() . "/views/layouts/main.php";
-        return ob_get_clean();
+        $layout = $this->layoutContent($layoutName);
+
+        return str_replace('{{ content }}', $view, $layout);
     }
 
     protected function viewContent($view, array $params = [])
@@ -61,6 +60,26 @@ class Router
 
         ob_start();
         include_once root_dir() . "/views/$view.php";
+        return ob_get_clean();
+    }
+
+    protected function layoutName(string &$view): ?string
+    {
+        preg_match("/@extends\(['\"](.*?)['\"]\)/", $view, $matches);
+
+        if (empty($matches[1])) {
+            return null;
+        }
+
+        $view = str_replace($matches[0], '', $view);
+
+        return $matches[1];
+    }
+
+    protected function layoutContent(string $name)
+    {
+        ob_start();
+        include_once root_dir() . "/views/layouts/$name.php";
         return ob_get_clean();
     }
 }
