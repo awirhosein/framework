@@ -18,13 +18,13 @@ class Router
 
     public function resolve()
     {
-        $path = request()->getPath();
-        $method = request()->getMethod();
+        $path = request()->path();
+        $method = request()->method();
         $callback = $this->routes[$method][$path] ?? false;
 
         if ($callback === false) {
             response()->setStatusCode(404);
-            return $this->renderView('404');
+            return $this->renderView('errors/404');
         }
 
         if (is_string($callback)) {

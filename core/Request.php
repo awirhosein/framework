@@ -4,7 +4,7 @@ namespace app\core;
 
 class Request
 {
-    public function getPath(): string
+    public function path(): string
     {
         $path = $_SERVER['REQUEST_URI'] ?? '/';
         $position = strpos($path, '?');
@@ -16,27 +16,37 @@ class Request
         return substr($path, 0, $position);
     }
 
-    public function getMethod(): string
+    public function method(): string
     {
         return strtolower($_SERVER['REQUEST_METHOD']);
     }
 
-    public function getBody()
+    public function body()
     {
         $body = [];
 
-        if ($this->getMethod() == 'get') {
+        if ($this->method() == 'get') {
             foreach ($_GET as $key => $value) {
                 $body[$key] = filter_input(INPUT_GET, $key, FILTER_SANITIZE_SPECIAL_CHARS);
             }
         }
 
-        if ($this->getMethod() == 'post') {
+        if ($this->method() == 'post') {
             foreach ($_POST as $key => $value) {
                 $body[$key] = filter_input(INPUT_POST, $key, FILTER_SANITIZE_SPECIAL_CHARS);
             }
         }
 
         return $body;
+    }
+
+    public function isGet(): bool
+    {
+        return $this->method() === 'get';
+    }
+
+    public function isPost(): bool
+    {
+        return $this->method() === 'post';
     }
 }

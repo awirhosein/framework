@@ -23,7 +23,7 @@ class SiteController extends Controller
 
     public function handleContact(Request $request)
     {
-        $body = $request->getBody();
+        $body = $request->body();
 
         return 'handle submitted data';
     }
