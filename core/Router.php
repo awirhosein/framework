@@ -4,11 +4,6 @@ namespace app\core;
 
 class Router
 {
-    public function __construct(
-        public Request $request
-    ) {
-    }
-
     protected array $routes = [];
 
     public function get($path, $callback): void
@@ -16,25 +11,56 @@ class Router
         $this->routes['get'][$path] = $callback;
     }
 
+    public function post($path, $callback): void
+    {
+        $this->routes['post'][$path] = $callback;
+    }
+
     public function resolve()
     {
-        $path = $this->request->getPath();
-        $method = $this->request->getMethod();
+        $path = request()->getPath();
+        $method = request()->getMethod();
         $callback = $this->routes[$method][$path] ?? false;
 
         if ($callback === false) {
-            return "Not found";
+            response()->setStatusCode(404);
+            return $this->renderView('404');
         }
 
         if (is_string($callback)) {
             return $this->renderView($callback);
         }
 
-        return call_user_func($callback);
+        if (is_array($callback)) {
+            $callback[0] = new $callback[0];
+        }
+
+        return call_user_func($callback, request());
     }
 
-    public function renderView(string $view)
+    public function renderView(string $view, array $params = [])
     {
-        include_once __DIR__ . "/../views/$view.php";
+        $layoutContent = $this->layoutContent();
+        $viewContent = $this->viewContent($view, $params);
+
+        return str_replace('{{ content }}', $viewContent, $layoutContent);
+    }
+
+    protected function layoutContent()
+    {
+        ob_start();
+        include_once root_dir() . "/views/layouts/main.php";
+        return ob_get_clean();
+    }
+
+    protected function viewContent($view, array $params = [])
+    {
+        foreach ($params as $key => $value) {
+            $$key = $value;
+        }
+
+        ob_start();
+        include_once root_dir() . "/views/$view.php";
+        return ob_get_clean();
     }
 }
