@@ -8,11 +8,10 @@
     ],
     "autoload": {
         "psr-4": {
-            "app\\": "./"
+            "App\\": "./app"
         },
         "files": [
-            "helpers.php"
+            "app/helpers.php"
         ]
-    },
-    "require": {}
+    }
 }

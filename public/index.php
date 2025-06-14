@@ -4,9 +4,9 @@ ini_set('display_errors', 1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use app\controllers\AuthController;
-use app\controllers\SiteController;
-use app\core\Application;
+use App\Controllers\AuthController;
+use App\Controllers\SiteController;
+use App\Core\Application;
 
 $app = new Application(dirname(__DIR__));
 

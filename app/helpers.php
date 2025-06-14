@@ -1,9 +1,9 @@
 <?php
 
-use app\core\Application;
-use app\core\Request;
-use app\core\Response;
-use app\core\Router;
+use App\Core\Application;
+use App\Core\Request;
+use App\Core\Response;
+use App\Core\Router;
 
 if (!function_exists('app')) {
     function app(): Application
