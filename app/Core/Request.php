@@ -4,6 +4,16 @@ namespace App\Core;
 
 class Request
 {
+    public function __construct()
+    {
+        $this->resetSession();
+    }
+
+    protected function resetSession(): void
+    {
+        unset($_SESSION['old'], $_SESSION['errors']);
+    }
+
     public function path(): string
     {
         $path = $_SERVER['REQUEST_URI'] ?? '/';
@@ -21,10 +31,8 @@ class Request
         return strtolower($_SERVER['REQUEST_METHOD']);
     }
 
-    public function body()
+    public function body(): array
     {
-        $body = [];
-
         if ($this->isGet()) {
             foreach ($_GET as $key => $value) {
                 $body[$key] = filter_input(INPUT_GET, $key, FILTER_SANITIZE_SPECIAL_CHARS);
@@ -37,7 +45,7 @@ class Request
             }
         }
 
-        return $body;
+        return $body ?? [];
     }
 
     public function isGet(): bool

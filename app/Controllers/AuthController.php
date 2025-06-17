@@ -3,6 +3,8 @@
 namespace App\Controllers;
 
 use App\Core\Controller;
+use App\Core\Request;
+use App\Models\RegisterModel;
 
 class AuthController extends Controller
 {
@@ -21,8 +23,15 @@ class AuthController extends Controller
         return $this->render('auth/register');
     }
 
-    public function handleRegister()
+    public function handleRegister(Request $request)
     {
+        $model = new RegisterModel();
+        $model->loadData($request->body());
+
+        if (!$model->validate()) {
+            return $this->render('auth/register');
+        }
+
         return 'handle register';
     }
 }

@@ -39,3 +39,63 @@ if (!function_exists('root_dir')) {
         return Application::$ROOT_DIR;
     }
 }
+
+if (!function_exists('dd')) {
+    function dd(...$vars)
+    {
+        echo '<style>
+                .dd-box {
+                    background: #f0f0f0;
+                    border: 1px solid #ccc;
+                    border-left: 5px solid #6366f1;
+                    padding: 16px;
+                    margin: 20px;
+                    font-family: Consolas, monospace;
+                    font-size: 14px;
+                    color: #111;
+                    white-space: pre-wrap;
+                    word-break: break-word;
+                }
+            </style>';
+
+        foreach ($vars as $var) {
+            echo '<div class="dd-box">';
+            var_dump($var);
+            echo '</div>';
+        }
+        die;
+    }
+}
+
+if (!function_exists('dump')) {
+    function dump(...$vars)
+    {
+        echo '<style>
+                .dd-box {
+                    background: #f0f0f0;
+                    border: 1px solid #ccc;
+                    border-left: 5px solid #6366f1;
+                    padding: 16px;
+                    margin: 20px;
+                    font-family: Consolas, monospace;
+                    font-size: 14px;
+                    color: #111;
+                    white-space: pre-wrap;
+                    word-break: break-word;
+                }
+            </style>';
+
+        foreach ($vars as $var) {
+            echo '<div class="dd-box">';
+            var_dump($var);
+            echo '</div>';
+        }
+    }
+}
+
+if (!function_exists('old')) {
+    function old(string $name): string
+    {
+        return $_SESSION['old'][$name] ?? '';
+    }
+}
