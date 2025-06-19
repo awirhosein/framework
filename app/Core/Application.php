@@ -9,6 +9,7 @@ class Application
     public Router $router;
     public Request $request;
     public Response $response;
+    public Database $database;
 
     public function __construct(string $rootDir)
     {
@@ -18,6 +19,7 @@ class Application
         $this->request = new Request();
         $this->response = new Response();
         $this->router = new Router();
+        $this->database = new Database();
     }
 
     public function run()

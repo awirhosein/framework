@@ -110,3 +110,10 @@ if (!function_exists('error')) {
         return false;
     }
 }
+
+if (!function_exists('env')) {
+    function env(string $key, string $default = null): ?string
+    {
+        return $_ENV[$key] ?? $default;
+    }
+}

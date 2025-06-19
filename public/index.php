@@ -1,26 +1,25 @@
 <?php
 
-ini_set('display_errors', 1);
+declare(strict_types=1);
 
+ini_set('display_errors', '1');
 session_start();
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use App\Controllers\AuthController;
-use App\Controllers\SiteController;
 use App\Core\Application;
+use Dotenv\Dotenv;
 
-$app = new Application(dirname(__DIR__));
+$basePath = dirname(__DIR__);
 
+// Load environment variables
+Dotenv::createImmutable($basePath)->load();
 
-$app->router->get('/', [SiteController::class, 'home']);
-$app->router->get('/contact', [SiteController::class, 'contact']);
-$app->router->post('/contact', [SiteController::class, 'handleContact']);
+// Create application instance
+$app = new Application($basePath);
 
-$app->router->get('/login', [AuthController::class, 'login']);
-$app->router->post('/login', [AuthController::class, 'handleLogin']);
-$app->router->get('/register', [AuthController::class, 'register']);
-$app->router->post('/register', [AuthController::class, 'handleRegister']);
+// Load routes
+require_once $basePath . '/routes/web.php';
 
-
+// Run the application
 $app->run();

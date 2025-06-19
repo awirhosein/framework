@@ -13,5 +13,9 @@
         "files": [
             "app/helpers.php"
         ]
+    },
+    "require": {
+        "ext-pdo": "*",
+        "vlucas/phpdotenv": "^5.6"
     }
 }
