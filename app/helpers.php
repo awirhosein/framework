@@ -99,3 +99,14 @@ if (!function_exists('old')) {
         return $_SESSION['old'][$name] ?? '';
     }
 }
+
+if (!function_exists('error')) {
+    function error(string $field): ?string
+    {
+        if (isset($_SESSION['errors'][$field][0])) {
+            return $_SESSION['errors'][$field][0];
+        }
+
+        return false;
+    }
+}

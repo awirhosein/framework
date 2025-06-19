@@ -26,6 +26,7 @@ abstract class Model
     public function addError(string $attribute, string $rule, array $params = [])
     {
         $message = $this->errorMessages()[$rule] ?? '';
+        $message = str_replace('{field}', $attribute, $message);
 
         foreach ($params as $key => $value) {
             $message = str_replace("{{$key}}", $value, $message);
@@ -37,11 +38,11 @@ abstract class Model
     public function errorMessages(): array
     {
         return [
-            self::RULE_REQUIRED => 'This field is required',
-            self::RULE_EMAIL => 'This field must be valid email address',
-            self::RULE_MIN => 'Min length of this field must be {min}',
-            self::RULE_MAX => 'Max length of this field must be {max}',
-            self::RULE_MATCH => 'This field must be the same as {match}',
+            self::RULE_REQUIRED => '{field} is required',
+            self::RULE_EMAIL => '{field} must be valid email address',
+            self::RULE_MIN => 'Min length of {field} must be {min}',
+            self::RULE_MAX => 'Max length of {field} must be {max}',
+            self::RULE_MATCH => '{field} must be the same as {match}',
         ];
     }
 
