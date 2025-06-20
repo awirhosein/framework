@@ -5,12 +5,12 @@ declare(strict_types=1);
 ini_set('display_errors', '1');
 session_start();
 
-require_once __DIR__ . '/../vendor/autoload.php';
+$basePath = dirname(__DIR__);
+
+require_once $basePath . '/vendor/autoload.php';
 
 use App\Core\Application;
 use Dotenv\Dotenv;
-
-$basePath = dirname(__DIR__);
 
 // Load environment variables
 Dotenv::createImmutable($basePath)->load();

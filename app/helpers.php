@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Application;
+use App\Core\Database;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Router;
@@ -33,10 +34,17 @@ if (!function_exists('response')) {
     }
 }
 
-if (!function_exists('root_dir')) {
-    function root_dir(): string
+if (!function_exists('database')) {
+    function database(): Database
     {
-        return Application::$ROOT_DIR;
+        return Application::$app->database;
+    }
+}
+
+if (!function_exists('base_path')) {
+    function base_path(): string
+    {
+        return Application::$basePath;
     }
 }
 

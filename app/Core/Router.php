@@ -59,7 +59,7 @@ class Router
         }
 
         ob_start();
-        include_once root_dir() . "/views/$view.php";
+        include_once base_path() . "/views/$view.php";
         return ob_get_clean();
     }
 
@@ -79,7 +79,7 @@ class Router
     protected function layoutContent(string $name)
     {
         ob_start();
-        include_once root_dir() . "/views/layouts/$name.php";
+        include_once base_path() . "/views/layouts/$name.php";
         return ob_get_clean();
     }
 }
