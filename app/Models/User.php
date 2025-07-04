@@ -2,19 +2,13 @@
 
 namespace App\Models;
 
-use App\Core\DBModel;
+use App\Core\Model;
 
-class User extends DBModel
+class User extends Model
 {
     const int STATUS_INACTIVE = 0;
     const int STATUS_ACTIVE = 1;
     const int STATUS_DELETED = 2;
-
-    public string $name;
-    public string $email;
-    public string $password;
-    public int $status = self::STATUS_INACTIVE;
-    public string $password_confirmation;
 
     public function tableName(): string
     {
@@ -28,33 +22,11 @@ class User extends DBModel
         ];
     }
 
-    public function rules(): array
+    public function create(array $data = []): bool
     {
-        return [
-            'name' => [
-                self::RULE_REQUIRED,
-                [self::RULE_MIN, 3],
-            ],
-            'email' => [
-                self::RULE_REQUIRED,
-                self::RULE_EMAIL,
-                [self::RULE_UNIQUE, self::class, 'email'],
-            ],
-            'password' => [
-                self::RULE_REQUIRED,
-                [self::RULE_MIN, 6],
-            ],
-            'password_confirmation' => [
-                [self::RULE_MATCH, 'password'],
-            ],
-        ];
-    }
+        $data['status'] = self::STATUS_ACTIVE;
+        $data['password'] = password_hash($data['password'], PASSWORD_BCRYPT);
 
-    public function save()
-    {
-        $this->status = self::STATUS_INACTIVE;
-        $this->password = password_hash($this->password, PASSWORD_BCRYPT);
-
-        return parent::save();
+        return parent::create($data);
     }
 }

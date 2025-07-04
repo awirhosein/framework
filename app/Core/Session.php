@@ -55,4 +55,14 @@ class Session
     {
         return $_SESSION['flash_messages'][$key]['value'] ?? null;
     }
+
+    public function put($key, $value)
+    {
+        $_SESSION[$key] = $value;
+    }
+
+    public function get($key)
+    {
+        return $_SESSION[$key] ?? null;
+    }
 }
