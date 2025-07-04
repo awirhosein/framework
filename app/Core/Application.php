@@ -10,6 +10,7 @@ class Application
     public Request $request;
     public Response $response;
     public Database $database;
+    public Session $session;
 
     public function __construct(string $basePath)
     {
@@ -20,6 +21,7 @@ class Application
         $this->response = new Response();
         $this->router = new Router();
         $this->database = new Database();
+        $this->session = new Session();
     }
 
     public function run()

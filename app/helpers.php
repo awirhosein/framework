@@ -5,6 +5,7 @@ use App\Core\Database;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Router;
+use App\Core\Session;
 
 if (!function_exists('app')) {
     function app(): Application
@@ -38,6 +39,13 @@ if (!function_exists('database')) {
     function database(): Database
     {
         return Application::$app->database;
+    }
+}
+
+if (!function_exists('session')) {
+    function session(): Session
+    {
+        return Application::$app->session;
     }
 }
 
@@ -104,15 +112,15 @@ if (!function_exists('dump')) {
 if (!function_exists('old')) {
     function old(string $name): string
     {
-        return $_SESSION['old'][$name] ?? '';
+        return $_SESSION['_old'][$name] ?? '';
     }
 }
 
 if (!function_exists('error')) {
     function error(string $field): ?string
     {
-        if (isset($_SESSION['errors'][$field][0])) {
-            return $_SESSION['errors'][$field][0];
+        if (isset($_SESSION['_errors'][$field][0])) {
+            return $_SESSION['_errors'][$field][0];
         }
 
         return false;

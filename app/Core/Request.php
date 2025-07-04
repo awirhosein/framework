@@ -4,16 +4,6 @@ namespace App\Core;
 
 class Request
 {
-    public function __construct()
-    {
-        $this->resetSession();
-    }
-
-    protected function resetSession(): void
-    {
-        unset($_SESSION['old'], $_SESSION['errors']);
-    }
-
     public function path(): string
     {
         $path = $_SERVER['REQUEST_URI'] ?? '/';

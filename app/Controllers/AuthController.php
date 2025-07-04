@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Core\Request;
-use App\Models\RegisterModel;
+use App\Models\User;
 
 class AuthController extends Controller
 {
@@ -25,13 +25,15 @@ class AuthController extends Controller
 
     public function handleRegister(Request $request)
     {
-        $model = new RegisterModel();
+        $model = new User();
         $model->loadData($request->body());
 
         if (!$model->validate()) {
             return $this->render('auth/register');
         }
 
-        return 'handle register';
+        $model->save();
+
+        response()->redirect('/', ['success' => 'User registered successfully!']);
     }
 }

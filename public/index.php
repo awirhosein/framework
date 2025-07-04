@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 ini_set('display_errors', '1');
-session_start();
 
 $basePath = dirname(__DIR__);
 
