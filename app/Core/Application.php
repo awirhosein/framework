@@ -4,24 +4,25 @@ namespace App\Core;
 
 class Application
 {
-    public static string $basePath;
     public static Application $app;
-    public Router $router;
-    public Request $request;
-    public Response $response;
     public Database $database;
     public Session $session;
+    public Request $request;
+    public Router $router;
+    public Response $response;
+    public Auth $auth;
 
-    public function __construct(string $basePath)
-    {
-        self::$basePath = $basePath;
+    public function __construct(
+        public string $basePath
+    ) {
         self::$app = $this;
 
-        $this->request = new Request();
-        $this->response = new Response();
-        $this->router = new Router();
         $this->database = new Database();
         $this->session = new Session();
+        $this->request = new Request();
+        $this->router = new Router();
+        $this->response = new Response();
+        $this->auth = new Auth();
     }
 
     public function run()

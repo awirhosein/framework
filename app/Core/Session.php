@@ -56,7 +56,7 @@ class Session
         return $_SESSION['flash_messages'][$key]['value'] ?? null;
     }
 
-    public function put($key, $value)
+    public function set($key, $value)
     {
         $_SESSION[$key] = $value;
     }
@@ -64,5 +64,10 @@ class Session
     public function get($key)
     {
         return $_SESSION[$key] ?? null;
+    }
+
+    public function all()
+    {
+        return $_SESSION;
     }
 }

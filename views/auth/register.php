@@ -1,4 +1,4 @@
-@extends('auth')
+@extends('main')
 
 <form action="" method="POST" class="max-w-sm w-full mx-auto space-y-5 bg-white p-6 rounded-xl border border-gray-200 shadow">
     <h2 class="text-xl font-semibold text-gray-800 text-center">Create an Account</h2>
@@ -50,6 +50,6 @@
 
     <p class="text-center text-sm text-gray-600">
         Already have an account?
-        <a href="#" class="text-blue-600 hover:underline">Login</a>
+        <a href="/login" class="text-blue-600 hover:underline">Login</a>
     </p>
 </form>

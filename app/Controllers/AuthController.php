@@ -22,11 +22,14 @@ class AuthController extends Controller
             'password_confirmation' => [['match', 'password']],
         ]);
 
+        // redirect back
         if ($data === false) {
             return $this->render('auth/register');
         }
 
-        (new User)->create($data);
+        $user = (new User)->create($data);
+
+        auth()->loginUsingId($user->id);
 
         response()->redirect('/', ['success' => 'User registered successfully!']);
     }
@@ -36,8 +39,35 @@ class AuthController extends Controller
         return $this->render('auth/login');
     }
 
-    public function handleLogin()
+    public function handleLogin(Request $request)
     {
-        return 'handle login';
+        $data = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required', ['min', 6]],
+        ]);
+
+        // redirect back
+        if ($data === false) {
+            return $this->render('auth/login');
+        }
+
+        $user = (new User)->find([
+            'email' => $request->email,
+        ]);
+
+        if (!$user) {
+            $request->addError('email', 'User does not exists');
+            return $this->render('auth/login');
+        }
+
+        if (!password_verify($request->password, $user->password)) {
+            $request->addError('password', 'Email or Password is incorrect');
+            return $this->render('auth/login');
+        }
+
+        // login
+        auth()->loginUsingId($user->id);
+
+        response()->redirect('/', ['success' => 'User logged in successfully!']);
     }
 }

@@ -10,7 +10,7 @@ class SiteController extends Controller
     public function home()
     {
         $params = [
-            'name' => 'awirhosein',
+            'name' => auth()->user()->name ?? 'awirhosein',
         ];
 
         return $this->render('home', $params);

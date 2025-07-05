@@ -9,7 +9,7 @@ router()->get('/contact', [SiteController::class, 'contact']);
 router()->post('/contact', [SiteController::class, 'handleContact']);
 
 // Auth
-router()->get('/login', [AuthController::class, 'login']);
-router()->post('/login', [AuthController::class, 'handleLogin']);
 router()->get('/register', [AuthController::class, 'register']);
 router()->post('/register', [AuthController::class, 'handleRegister']);
+router()->get('/login', [AuthController::class, 'login']);
+router()->post('/login', [AuthController::class, 'handleLogin']);

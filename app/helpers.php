@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Application;
+use App\Core\Auth;
 use App\Core\Database;
 use App\Core\Request;
 use App\Core\Response;
@@ -17,42 +18,49 @@ if (!function_exists('app')) {
 if (!function_exists('router')) {
     function router(): Router
     {
-        return Application::$app->router;
+        return app()->router;
     }
 }
 
 if (!function_exists('request')) {
     function request(): Request
     {
-        return Application::$app->request;
+        return app()->request;
     }
 }
 
 if (!function_exists('response')) {
     function response(): Response
     {
-        return Application::$app->response;
+        return app()->response;
     }
 }
 
 if (!function_exists('database')) {
     function database(): Database
     {
-        return Application::$app->database;
+        return app()->database;
     }
 }
 
 if (!function_exists('session')) {
     function session(): Session
     {
-        return Application::$app->session;
+        return app()->session;
+    }
+}
+
+if (!function_exists('auth')) {
+    function auth(): Auth
+    {
+        return app()->auth;
     }
 }
 
 if (!function_exists('base_path')) {
     function base_path(): string
     {
-        return Application::$basePath;
+        return app()->basePath;
     }
 }
 
