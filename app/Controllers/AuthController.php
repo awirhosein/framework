@@ -27,7 +27,7 @@ class AuthController extends Controller
             return $this->render('auth/register');
         }
 
-        $user = (new User)->create($data);
+        $user = User::create($data);
 
         auth()->loginUsingId($user->id);
 
@@ -51,17 +51,17 @@ class AuthController extends Controller
             return $this->render('auth/login');
         }
 
-        $user = (new User)->find([
+        $user = User::find([
             'email' => $request->email,
         ]);
 
         if (!$user) {
-            $request->addError('email', 'User does not exists');
+            $request->addError('email', 'Email or Password is incorrect');
             return $this->render('auth/login');
         }
 
         if (!password_verify($request->password, $user->password)) {
-            $request->addError('password', 'Email or Password is incorrect');
+            $request->addError('email', 'Email or Password is incorrect');
             return $this->render('auth/login');
         }
 

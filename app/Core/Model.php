@@ -2,8 +2,6 @@
 
 namespace App\Core;
 
-use App\Models\User;
-
 abstract class Model
 {
     abstract public function tableName(): string;
@@ -15,15 +13,15 @@ abstract class Model
         return 'id';
     }
 
-    public function create(array $data = [])
+    public static function create(array $data = [])
     {
-        $tableName = $this->tableName();
-        $attributes = $this->attributes();
+        $model = new static();
+        $tableName = $model->tableName();
+        $attributes = $model->attributes();
         $keys = implode(",", $attributes);
         $valueKeys = implode(",", array_map(fn ($item) => ":$item", $attributes));
 
-        $pdo = database()->pdo;
-        $statement = $pdo->prepare("INSERT INTO $tableName ($keys) VALUES ($valueKeys)");
+        $statement = database()->pdo->prepare("INSERT INTO $tableName ($keys) VALUES ($valueKeys)");
 
         foreach ($attributes as $attribute) {
             $statement->bindValue(":$attribute", $data[$attribute] ?? null);
@@ -34,8 +32,7 @@ abstract class Model
         }
 
         // Load model object
-        $model = (new static());
-        $model->id = $pdo->lastInsertId();
+        $model->id = database()->pdo->lastInsertId();
 
         foreach ($attributes as $attribute) {
             $model->{$attribute} = $data[$attribute];
@@ -44,9 +41,10 @@ abstract class Model
         return $model;
     }
 
-    public function find(array $where)
+    public static function find(array $where)
     {
-        $table = $this->tableName();
+        $model = new static();
+        $table = $model->tableName();
         $modifiedWhere = implode(' And ', array_map(fn ($key) => "$key = :$key", array_keys($where)));
 
         $statement = database()->pdo->prepare("SELECT * FROM $table WHERE " . $modifiedWhere);
@@ -56,6 +54,6 @@ abstract class Model
         }
 
         $statement->execute();
-        return $statement->fetchObject(User::class);
+        return $statement->fetchObject($model::class);
     }
 }

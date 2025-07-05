@@ -22,7 +22,7 @@ class User extends Model
         ];
     }
 
-    public function create(array $data = [])
+    public static function create(array $data = [])
     {
         $data['status'] = self::STATUS_ACTIVE;
         $data['password'] = password_hash($data['password'], PASSWORD_BCRYPT);

@@ -6,7 +6,7 @@ use App\Models\User;
 
 class Auth
 {
-    public function loginUsingId($id): void
+    public function loginUsingId(int $id): void
     {
         session()->set('user_id', $id);
     }
