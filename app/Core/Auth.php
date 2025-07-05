@@ -25,4 +25,9 @@ class Auth
     {
         return is_null(request()->user());
     }
+
+    public function logout(): void
+    {
+        session()->remove('user_id');
+    }
 }

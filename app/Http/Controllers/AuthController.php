@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Http\Controllers;
 
 use App\Core\Controller;
 use App\Core\Request;
@@ -69,5 +69,17 @@ class AuthController extends Controller
         auth()->loginUsingId($user->id);
 
         response()->redirect('/', ['success' => 'User logged in successfully!']);
+    }
+
+    public function logout()
+    {
+        auth()->logout();
+
+        response()->redirect('/', ['success' => 'User logged out successfully!']);
+    }
+
+    public function profile()
+    {
+        return $this->render('auth/profile');
     }
 }

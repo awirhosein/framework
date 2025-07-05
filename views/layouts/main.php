@@ -13,14 +13,18 @@
                     Website
                 </a>
                 <div class="flex justify-between w-full ml-5">
-                    <div class="flex space-x-4">
-                        <?php if (auth()->check()): ?>
+                    <?php if (auth()->check()): ?>
+                        <div class="flex space-x-4">
                             <a href="/" class="text-gray-700 hover:text-blue-600 text-sm font-medium">Home</a>
                             <a href="/contact" class="text-gray-700 hover:text-blue-600 text-sm font-medium">Contact</a>
-                        <?php endif; ?>
-                    </div>
-
-                    <?php if (auth()->guest()): ?>
+                        </div>
+                        <div class="flex space-x-4">
+                            <a href="/logout" class="text-gray-700 hover:text-blue-600 text-sm font-medium">
+                                <?= auth()->user()->name; ?> (Logout)
+                            </a>
+                        </div>
+                    <?php else: ?>
+                        <div class="flex space-x-4"></div>
                         <div class="flex space-x-4">
                             <a href="/login" class="text-gray-700 hover:text-blue-600 text-sm font-medium">Login</a>
                             <a href="/register" class="text-gray-700 hover:text-blue-600 text-sm font-medium">Register</a>

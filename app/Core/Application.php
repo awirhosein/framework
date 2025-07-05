@@ -27,6 +27,16 @@ class Application
 
     public function run()
     {
-        echo $this->router->resolve();
+        try {
+            echo $this->router->resolve();
+        } catch (\Exception $e) {
+            // show error page
+            if (in_array($e->getCode(), [401, 404])) {
+                echo $this->router->renderView('errors/' . $e->getCode());
+                return;
+            }
+
+            throw $e;
+        }
     }
 }

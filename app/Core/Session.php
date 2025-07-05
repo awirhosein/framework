@@ -70,4 +70,11 @@ class Session
     {
         return $_SESSION;
     }
+
+    public function remove($key)
+    {
+        if (isset($_SESSION[$key])) {
+            unset($_SESSION[$key]);
+        }
+    }
 }
