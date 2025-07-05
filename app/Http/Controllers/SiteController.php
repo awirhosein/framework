@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Core\Controller;
 use App\Core\Request;
+use App\Models\Contact;
 
 class SiteController extends Controller
 {
@@ -24,8 +25,18 @@ class SiteController extends Controller
 
     public function handleContact(Request $request)
     {
-        $body = $request->body();
+        $data = $request->validate([
+            'name' => ['required', ['min', 3]],
+            'email' => ['required', 'email'],
+            'message' => ['required', ['min', 10]],
+        ]);
 
-        return 'handle submitted data';
+        if ($data === false) {
+            return $this->contact();
+        }
+
+        Contact::create($data);
+
+        response()->redirect('/', ['success' => 'Thanks for contacting us.']);
     }
 }

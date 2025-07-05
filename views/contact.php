@@ -5,18 +5,30 @@
     <form action="" method="POST" class="space-y-4">
         <div>
             <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
-            <input type="text" id="name" name="name" required
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+            <input type="text" id="name" name="name" value="<?= old('name'); ?>"
+                   class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+
+            <?php if ($message = error('name')): ?>
+                <div class="text-red-500 text-sm mt-2"><?= $message; ?></div>
+            <?php endif; ?>
         </div>
         <div>
             <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-            <input type="email" id="email" name="email" required
-                   class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+            <input type="email" id="email" name="email" value="<?= old('email'); ?>"
+                   class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500">
+
+            <?php if ($message = error('email')): ?>
+                <div class="text-red-500 text-sm mt-2"><?= $message; ?></div>
+            <?php endif; ?>
         </div>
         <div>
             <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
-            <textarea id="message" name="message" rows="5" required
-                      class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
+            <textarea id="message" name="message" rows="5"
+                      class="mt-1 p-2 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500"><?= old('message'); ?></textarea>
+
+            <?php if ($message = error('message')): ?>
+                <div class="text-red-500 text-sm mt-2"><?= $message; ?></div>
+            <?php endif; ?>
         </div>
         <div>
             <button type="submit"
