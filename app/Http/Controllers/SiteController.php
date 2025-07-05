@@ -10,15 +10,16 @@ class SiteController extends Controller
     public function home()
     {
         $params = [
+            'page_title' => 'Home',
             'name' => auth()->user()->name ?? 'awirhosein',
         ];
 
-        return $this->render('home', $params);
+        return view('home', $params);
     }
 
     public function contact()
     {
-        return $this->render('contact');
+        return view('contact', ['page_title' => 'Contact']);
     }
 
     public function handleContact(Request $request)

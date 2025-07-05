@@ -20,7 +20,7 @@ class Request
     {
         $this->user = null;
         if ($userId = session()->get('user_id')) {
-            $this->user = (new User())->find(['id' => $userId]) ?? null;
+            $this->user = User::find(['id' => $userId]) ?? null;
         }
     }
 

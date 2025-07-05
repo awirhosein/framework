@@ -57,6 +57,17 @@ if (!function_exists('auth')) {
     }
 }
 
+if (!function_exists('view')) {
+    function view(string $view = null, array $params = [])
+    {
+        if (is_null($view)) {
+            return app()->view;
+        }
+
+        return app()->view->render($view, $params);
+    }
+}
+
 if (!function_exists('base_path')) {
     function base_path(): string
     {

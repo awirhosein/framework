@@ -11,6 +11,7 @@ class Application
     public Router $router;
     public Response $response;
     public Auth $auth;
+    public View $view;
 
     public function __construct(
         public string $basePath
@@ -23,6 +24,7 @@ class Application
         $this->router = new Router();
         $this->response = new Response();
         $this->auth = new Auth();
+        $this->view = new View();
     }
 
     public function run()
@@ -32,7 +34,7 @@ class Application
         } catch (\Exception $e) {
             // show error page
             if (in_array($e->getCode(), [401, 404])) {
-                echo $this->router->renderView('errors/' . $e->getCode());
+                echo view('errors/' . $e->getCode());
                 return;
             }
 

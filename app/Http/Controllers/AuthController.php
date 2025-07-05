@@ -10,7 +10,7 @@ class AuthController extends Controller
 {
     public function register()
     {
-        return $this->render('auth/register');
+        return view('auth/register', ['page_title' => 'Register']);
     }
 
     public function handleRegister(Request $request)
@@ -24,7 +24,7 @@ class AuthController extends Controller
 
         // redirect back
         if ($data === false) {
-            return $this->render('auth/register');
+            return $this->register();
         }
 
         $user = User::create($data);
@@ -36,7 +36,7 @@ class AuthController extends Controller
 
     public function login()
     {
-        return $this->render('auth/login');
+        return view('auth/login', ['page_title' => 'Login']);
     }
 
     public function handleLogin(Request $request)
@@ -48,21 +48,14 @@ class AuthController extends Controller
 
         // redirect back
         if ($data === false) {
-            return $this->render('auth/login');
+            return $this->login();
         }
 
-        $user = User::find([
-            'email' => $request->email,
-        ]);
+        $user = User::find(['email' => $request->email]);
 
-        if (!$user) {
+        if (!$user || !password_verify($request->password, $user->password)) {
             $request->addError('email', 'Email or Password is incorrect');
-            return $this->render('auth/login');
-        }
-
-        if (!password_verify($request->password, $user->password)) {
-            $request->addError('email', 'Email or Password is incorrect');
-            return $this->render('auth/login');
+            return $this->login();
         }
 
         // login
@@ -80,6 +73,6 @@ class AuthController extends Controller
 
     public function profile()
     {
-        return $this->render('auth/profile');
+        return view('auth/profile', ['page_title' => 'Profile']);
     }
 }

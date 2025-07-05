@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>{{ title }}</title>
 </head>
 <body>
     <nav class="bg-white border-b border-gray-200 shadow-sm">
@@ -19,6 +20,9 @@
                             <a href="/contact" class="text-gray-700 hover:text-blue-600 text-sm font-medium">Contact</a>
                         </div>
                         <div class="flex space-x-4">
+                            <a href="/profile" class="text-gray-700 hover:text-blue-600 text-sm font-medium">
+                                Profile
+                            </a>
                             <a href="/logout" class="text-gray-700 hover:text-blue-600 text-sm font-medium">
                                 <?= auth()->user()->name; ?> (Logout)
                             </a>
