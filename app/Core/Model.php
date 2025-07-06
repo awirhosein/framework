@@ -4,24 +4,31 @@ namespace App\Core;
 
 abstract class Model
 {
+    /**
+     * Get the name of the database table.
+     */
     abstract public function tableName(): string;
 
+    /**
+     * Get the list of fillable attributes for the model.
+     */
     abstract public function attributes(): array;
 
-    public function primaryKey(): string
-    {
-        return 'id';
-    }
-
+    /**
+     * Create a new record in the database and return the corresponding model instance.
+     */
     public static function create(array $data = [])
     {
         $model = new static();
         $tableName = $model->tableName();
         $attributes = $model->attributes();
-        $keys = implode(",", $attributes);
-        $valueKeys = implode(",", array_map(fn ($item) => ":$item", $attributes));
 
-        $statement = database()->pdo->prepare("INSERT INTO $tableName ($keys) VALUES ($valueKeys)");
+        $columns = implode(",", $attributes);
+        $placeholders = implode(",", array_map(fn ($item) => ":$item", $attributes));
+
+        $statement = database()->pdo->prepare(
+            "INSERT INTO $tableName ($columns) VALUES ($placeholders)"
+        );
 
         foreach ($attributes as $attribute) {
             $statement->bindValue(":$attribute", $data[$attribute] ?? null);
@@ -31,29 +38,34 @@ abstract class Model
             return false;
         }
 
-        // Load model object
+        // Populate the model instance with inserted data
         $model->id = database()->pdo->lastInsertId();
-
         foreach ($attributes as $attribute) {
-            $model->{$attribute} = $data[$attribute];
+            $model->{$attribute} = $data[$attribute] ?? null;
         }
 
         return $model;
     }
 
+    /**
+     * Find a single record by given conditions.
+     */
     public static function find(array $where)
     {
         $model = new static();
         $table = $model->tableName();
-        $modifiedWhere = implode(' And ', array_map(fn ($key) => "$key = :$key", array_keys($where)));
 
-        $statement = database()->pdo->prepare("SELECT * FROM $table WHERE " . $modifiedWhere);
+        $conditions = implode(' And ', array_map(fn ($key) => "$key = :$key", array_keys($where)));
+
+        $statement = database()->pdo->prepare(
+            "SELECT * FROM $table WHERE " . $conditions
+        );
 
         foreach ($where as $key => $value) {
             $statement->bindValue(":$key", $value);
         }
 
         $statement->execute();
-        return $statement->fetchObject($model::class);
+        return $statement->fetchObject(static::class) ?: null;
     }
 }

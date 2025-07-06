@@ -58,6 +58,9 @@ if (!function_exists('auth')) {
 }
 
 if (!function_exists('view')) {
+    /**
+     * Render a view or return the View instance if no argument is passed.
+     */
     function view(string $view = null, array $params = [])
     {
         if (is_null($view)) {
@@ -129,6 +132,9 @@ if (!function_exists('dump')) {
 }
 
 if (!function_exists('old')) {
+    /**
+     * Retrieve old input value from session.
+     */
     function old(string $name): string
     {
         return $_SESSION['_old'][$name] ?? '';
@@ -136,17 +142,19 @@ if (!function_exists('old')) {
 }
 
 if (!function_exists('error')) {
+    /**
+     * Get the first error message for a specific field.
+     */
     function error(string $field): ?string
     {
-        if (isset($_SESSION['_errors'][$field][0])) {
-            return $_SESSION['_errors'][$field][0];
-        }
-
-        return false;
+        return $_SESSION['_errors'][$field][0] ?? null;
     }
 }
 
 if (!function_exists('env')) {
+    /**
+     * Get environment variable by key with optional default.
+     */
     function env(string $key, string $default = null): ?string
     {
         return $_ENV[$key] ?? $default;

@@ -4,7 +4,14 @@ namespace App\Core;
 
 class Application
 {
+    /**
+     * Singleton reference to the application instance.
+     */
     public static Application $app;
+
+    // Application root path
+    public string $basePath;
+
     public Database $database;
     public Session $session;
     public Request $request;
@@ -13,11 +20,19 @@ class Application
     public Auth $auth;
     public View $view;
 
-    public function __construct(
-        public string $basePath
-    ) {
+    public function __construct(string $basePath)
+    {
         self::$app = $this;
+        $this->basePath = $basePath;
 
+        $this->initializeCoreServices();
+    }
+
+    /**
+     * Instantiates and assigns all core service classes.
+     */
+    protected function initializeCoreServices(): void
+    {
         $this->database = new Database();
         $this->session = new Session();
         $this->request = new Request();
@@ -27,18 +42,32 @@ class Application
         $this->view = new View();
     }
 
-    public function run()
+    /**
+     * Handles incoming request and outputs the response.
+     */
+    public function run(): void
     {
         try {
             echo $this->router->resolve();
         } catch (\Exception $e) {
-            // show error page
-            if (in_array($e->getCode(), [401, 404])) {
-                echo view('errors/' . $e->getCode());
-                return;
-            }
-
-            throw $e;
+            $this->handleException($e);
         }
+    }
+
+    /**
+     * Handles exceptions during routing.
+     * Shows error pages for known codes, otherwise rethrows.
+     */
+    protected function handleException(\Exception $e): void
+    {
+        $code = $e->getCode();
+
+        // Show error page if defined, otherwise throw the error
+        if (in_array($code, [401, 404])) {
+            echo view("errors/$code");
+            return;
+        }
+
+        throw $e;
     }
 }

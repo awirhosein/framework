@@ -4,38 +4,60 @@ namespace App\Core;
 
 class Session
 {
+    // Key used internally for storing flash messages
+    protected const string FLASH_KEY = 'flash_messages';
+
+    /**
+     * One-time session keys
+     * These will be removed automatically after each request.
+     * Commonly used for validation errors or old form inputs.
+     */
+    protected array $oneTimeKeys = ['_errors', '_old'];
+
     public function __construct()
     {
         session_start();
 
-        $this->markFlashMessages();
-
-        foreach ($_SESSION as $key => $value) {
-            if (str_starts_with($key, '_')) {
-                unset($_SESSION[$key]);
-            }
-        }
+        $this->initializeFlashMessages();
+        $this->removeOneTimeSessions();
     }
 
     public function __destruct()
     {
-        $this->removeFlashMessages();
+        $this->cleanupFlashMessages();
     }
 
-    protected function markFlashMessages()
+    /**
+     * Marks all current flash messages so they are removed after this request.
+     */
+    protected function initializeFlashMessages(): void
     {
-        $flashMessages = $_SESSION['flash_messages'] ?? [];
+        $flashMessages = $_SESSION[self::FLASH_KEY] ?? [];
 
         foreach ($flashMessages as $key => &$message) {
             $message['remove'] = true;
         }
 
-        $_SESSION['flash_messages'] = $flashMessages;
+        $_SESSION[self::FLASH_KEY] = $flashMessages;
     }
 
-    protected function removeFlashMessages()
+    /**
+     * Removes defined one-time session keys like _errors or _old
+     * These are commonly used during form validation.
+     */
+    protected function removeOneTimeSessions(): void
     {
-        $flashMessages = $_SESSION['flash_messages'] ?? [];
+        foreach ($this->oneTimeKeys as $key) {
+            unset($_SESSION[$key]);
+        }
+    }
+
+    /**
+     * Removes flash messages that were marked during the request lifecycle.
+     */
+    protected function cleanupFlashMessages(): void
+    {
+        $flashMessages = $_SESSION[self::FLASH_KEY] ?? [];
 
         foreach ($flashMessages as $key => $message) {
             if (isset($message['remove'])) {
@@ -46,35 +68,51 @@ class Session
         $_SESSION['flash_messages'] = $flashMessages;
     }
 
-    public function setFlash($key, $message)
+    /**
+     * Sets a flash message (available for one request).
+     */
+    public function setFlash(string $key, mixed $message): void
     {
-        $_SESSION['flash_messages'][$key]['value'] = $message;
+        $_SESSION[self::FLASH_KEY][$key]['value'] = $message;
     }
 
-    public function getFlash($key)
+    /**
+     * Gets a flash message by key.
+     */
+    public function getFlash(string $key): mixed
     {
-        return $_SESSION['flash_messages'][$key]['value'] ?? null;
+        return $_SESSION[self::FLASH_KEY][$key]['value'] ?? null;
     }
 
-    public function set($key, $value)
+    /**
+     * Set a session variable.
+     */
+    public function set(string $key, mixed $value): void
     {
         $_SESSION[$key] = $value;
     }
 
-    public function get($key)
+    /**
+     * Get a session variable by key.
+     */
+    public function get(string $key): mixed
     {
         return $_SESSION[$key] ?? null;
     }
 
-    public function all()
+    /**
+     * Returns all session data.
+     */
+    public function all(): array
     {
         return $_SESSION;
     }
 
-    public function remove($key)
+    /**
+     * Removes a session variable.
+     */
+    public function remove(string $key): void
     {
-        if (isset($_SESSION[$key])) {
-            unset($_SESSION[$key]);
-        }
+        unset($_SESSION[$key]);
     }
 }
