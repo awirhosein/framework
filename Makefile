@@ -3,11 +3,11 @@ serve:
 
 up:
 	docker compose up -d
-	${MAKE} serve
+	make serve
 
 down:
 	docker compose down
 
 restart:
-	${MAKE} down
-	${MAKE} up
+	make down
+	make up
