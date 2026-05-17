@@ -119,7 +119,7 @@ class Request
             }
         }
 
-        if (!empty($this->errors)) {
+        if (! empty($this->errors)) {
             $this->storeErrorsAndOldInput();
 
             return false;
@@ -171,14 +171,14 @@ class Request
     {
         switch ($ruleName) {
             case self::RULE_REQUIRED:
-                if (!$value) {
+                if (! $value) {
                     $this->addErrorForRule($attribute, self::RULE_REQUIRED);
                     return false;
                 }
                 break;
 
             case self::RULE_EMAIL:
-                if ($value && !filter_var($value, FILTER_VALIDATE_EMAIL)) {
+                if ($value && ! filter_var($value, FILTER_VALIDATE_EMAIL)) {
                     $this->addErrorForRule($attribute, self::RULE_EMAIL);
                     return false;
                 }
@@ -251,11 +251,11 @@ class Request
     {
         return [
             self::RULE_REQUIRED => 'The :attribute field is required.',
-            self::RULE_EMAIL => 'The :attribute must be a valid email address.',
-            self::RULE_MIN => 'The :attribute length must be at least :min.',
-            self::RULE_MAX => 'The :attribute length must not be greater than :max.',
-            self::RULE_MATCH => 'The :attribute does not match.',
-            self::RULE_UNIQUE => 'The :attribute has already been taken.',
+            self::RULE_EMAIL    => 'The :attribute must be a valid email address.',
+            self::RULE_MIN      => 'The :attribute length must be at least :min.',
+            self::RULE_MAX      => 'The :attribute length must not be greater than :max.',
+            self::RULE_MATCH    => 'The :attribute does not match.',
+            self::RULE_UNIQUE   => 'The :attribute has already been taken.',
         ];
     }
 

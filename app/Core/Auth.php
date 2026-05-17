@@ -27,7 +27,7 @@ class Auth
      */
     public function check(): bool
     {
-        return !is_null(request()->user());
+        return ! is_null(request()->user());
     }
 
     /**

@@ -12,7 +12,7 @@ class SiteController extends Controller
     {
         $params = [
             'page_title' => 'Home',
-            'name' => auth()->user()->name ?? 'awirhosein',
+            'name'       => auth()->user()->name ?? 'awirhosein',
         ];
 
         return view('home', $params);
@@ -26,8 +26,8 @@ class SiteController extends Controller
     public function handleContact(Request $request)
     {
         $data = $request->validate([
-            'name' => ['required', ['min', 3]],
-            'email' => ['required', 'email'],
+            'name'    => ['required', ['min', 3]],
+            'email'   => ['required', 'email'],
             'message' => ['required', ['min', 10]],
         ]);
 

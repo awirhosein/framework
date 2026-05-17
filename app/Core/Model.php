@@ -34,7 +34,7 @@ abstract class Model
             $statement->bindValue(":$attribute", $data[$attribute] ?? null);
         }
 
-        if (!$statement->execute()) {
+        if (! $statement->execute()) {
             return false;
         }
 

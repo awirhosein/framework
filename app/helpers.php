@@ -8,56 +8,56 @@ use App\Core\Response;
 use App\Core\Router;
 use App\Core\Session;
 
-if (!function_exists('app')) {
+if (! function_exists('app')) {
     function app(): Application
     {
         return Application::$app;
     }
 }
 
-if (!function_exists('router')) {
+if (! function_exists('router')) {
     function router(): Router
     {
         return app()->router;
     }
 }
 
-if (!function_exists('request')) {
+if (! function_exists('request')) {
     function request(): Request
     {
         return app()->request;
     }
 }
 
-if (!function_exists('response')) {
+if (! function_exists('response')) {
     function response(): Response
     {
         return app()->response;
     }
 }
 
-if (!function_exists('database')) {
+if (! function_exists('database')) {
     function database(): Database
     {
         return app()->database;
     }
 }
 
-if (!function_exists('session')) {
+if (! function_exists('session')) {
     function session(): Session
     {
         return app()->session;
     }
 }
 
-if (!function_exists('auth')) {
+if (! function_exists('auth')) {
     function auth(): Auth
     {
         return app()->auth;
     }
 }
 
-if (!function_exists('view')) {
+if (! function_exists('view')) {
     /**
      * Render a view or return the View instance if no argument is passed.
      */
@@ -71,14 +71,14 @@ if (!function_exists('view')) {
     }
 }
 
-if (!function_exists('base_path')) {
+if (! function_exists('base_path')) {
     function base_path(): string
     {
         return app()->basePath;
     }
 }
 
-if (!function_exists('dd')) {
+if (! function_exists('dd')) {
     function dd(...$vars)
     {
         echo '<style>
@@ -105,7 +105,7 @@ if (!function_exists('dd')) {
     }
 }
 
-if (!function_exists('dump')) {
+if (! function_exists('dump')) {
     function dump(...$vars)
     {
         echo '<style>
@@ -131,7 +131,7 @@ if (!function_exists('dump')) {
     }
 }
 
-if (!function_exists('old')) {
+if (! function_exists('old')) {
     /**
      * Retrieve old input value from session.
      */
@@ -141,7 +141,7 @@ if (!function_exists('old')) {
     }
 }
 
-if (!function_exists('error')) {
+if (! function_exists('error')) {
     /**
      * Get the first error message for a specific field.
      */
@@ -151,7 +151,7 @@ if (!function_exists('error')) {
     }
 }
 
-if (!function_exists('env')) {
+if (! function_exists('env')) {
     /**
      * Get environment variable by key with optional default.
      */

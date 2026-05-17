@@ -41,7 +41,7 @@ class Router
     protected function addRoute(string $method, string $path, callable|string|array $callback)
     {
         $this->routes[$method][$path] = [
-            'callback' => $callback,
+            'callback'    => $callback,
             'middlewares' => $this->middlewares,
         ];
 
@@ -59,7 +59,7 @@ class Router
 
         $route = $this->routes[$method][$path] ?? null;
 
-        if (!$route) {
+        if (! $route) {
             throw new NotFoundException();
         }
 

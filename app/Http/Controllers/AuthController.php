@@ -16,9 +16,9 @@ class AuthController extends Controller
     public function handleRegister(Request $request)
     {
         $data = $request->validate([
-            'name' => ['required', ['min', 3],],
-            'email' => ['required', 'email', ['unique', User::class, 'email']],
-            'password' => ['required', ['min', 6]],
+            'name'                  => ['required', ['min', 3]],
+            'email'                 => ['required', 'email', ['unique', User::class, 'email']],
+            'password'              => ['required', ['min', 6]],
             'password_confirmation' => [['match', 'password']],
         ]);
 
@@ -42,7 +42,7 @@ class AuthController extends Controller
     public function handleLogin(Request $request)
     {
         $data = $request->validate([
-            'email' => ['required', 'email'],
+            'email'    => ['required', 'email'],
             'password' => ['required', ['min', 6]],
         ]);
 
@@ -53,7 +53,7 @@ class AuthController extends Controller
 
         $user = User::find(['email' => $request->email]);
 
-        if (!$user || !password_verify($request->password, $user->password)) {
+        if (! $user || ! password_verify($request->password, $user->password)) {
             $request->addError('email', 'Email or Password is incorrect');
             return $this->login();
         }
